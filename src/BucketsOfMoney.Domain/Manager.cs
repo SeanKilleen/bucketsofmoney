@@ -31,7 +31,7 @@ public class Manager
         // TODO: Ensure exists
         await using (var session = _documentStore.LightweightSession())
         {
-            var aggregate = session.Events.AggregateStream<BOMAccount>(accountGuid);
+            var aggregate = await session.Events.AggregateStreamAsync<BOMAccount>(accountGuid);
             return aggregate;
         }
     }
@@ -139,7 +139,7 @@ public class Manager
         // TODO: Ensure bucket exists
         using (var session = _documentStore.LightweightSession())
         {
-            var aggregate = session.Events.AggregateStream<BOMAccount>(accountGuid);
+            var aggregate = await session.Events.AggregateStreamAsync<BOMAccount>(accountGuid);
             var bucket = aggregate.Buckets.Single(x => x.Name == bucketName);
 
             bucket.IngressStrategy = new IngressStrategy(IngressEgressStrategyType.Percentage, proposedPercentage);
@@ -168,7 +168,7 @@ public class Manager
         using (var session = _documentStore.LightweightSession())
         {
             // TODO: Ensure aggregate exists
-            var aggregate = session.Events.AggregateStream<BOMAccount>(accountGuid);
+            var aggregate = await session.Events.AggregateStreamAsync<BOMAccount>(accountGuid);
 
             var existingBalance = aggregate.Balance;
             var newBalance = newAccountBalance;
@@ -194,7 +194,7 @@ public class Manager
         {
             // TODO: Ensure aggregate exists
             // TODO: Check that bucket exists to remove
-            var aggregate = session.Events.AggregateStream<BOMAccount>(accountGuid);
+            var aggregate = await session.Events.AggregateStreamAsync<BOMAccount>(accountGuid);
             var bucketBalance = aggregate.Buckets.Single(x => x.Name == bucketToRemove).Amount;
 
             session.Events.Append(accountGuid, new BucketFundsTransferredIntoPool(bucketToRemove, bucketBalance));
@@ -213,7 +213,7 @@ public class Manager
         // TODO Check ceiling amount in receiving bucket
         using (var session = _documentStore.LightweightSession())
         {
-            var aggregate = session.Events.AggregateStream<BOMAccount>(accountGuid);
+            var aggregate = await session.Events.AggregateStreamAsync<BOMAccount>(accountGuid);
 
             session.Events.Append(accountGuid, new BucketFundsTransferredToBucket(originatingBucket, receivingBucket, amountToTransfer));
 
@@ -227,7 +227,7 @@ public class Manager
         // TODO Ensure bucket has funds to transfer
         using (var session = _documentStore.LightweightSession())
         {
-            var aggregate = session.Events.AggregateStream<BOMAccount>(accountGuid);
+            var aggregate = await session.Events.AggregateStreamAsync<BOMAccount>(accountGuid);
 
             session.Events.Append(accountGuid, new BucketFundsTransferredIntoPool(originatingBucket, amountToTransfer));
 
