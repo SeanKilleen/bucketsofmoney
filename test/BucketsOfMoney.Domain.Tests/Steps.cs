@@ -1,8 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 using FluentAssertions;
 using Microsoft.CodeAnalysis.CSharp;
-using TechTalk.SpecFlow;
-using TechTalk.SpecFlow.Infrastructure;
+using Reqnroll;
 using Xunit.Sdk;
 
 namespace BucketsOfMoney.Domain.Tests
@@ -11,12 +10,12 @@ namespace BucketsOfMoney.Domain.Tests
     public class Steps
     {
         private readonly Manager _manager;
-        private readonly ISpecFlowOutputHelper _outputHelper;
+        private readonly IReqnrollOutputHelper _outputHelper;
         private Guid _accountGuid;
         private BOMAccount _bomAccount;
         private Exception _exception;
 
-        public Steps(Manager manager, ISpecFlowOutputHelper outputHelper)
+        public Steps(Manager manager, IReqnrollOutputHelper outputHelper)
         {
             _manager = manager;
             _outputHelper = outputHelper;

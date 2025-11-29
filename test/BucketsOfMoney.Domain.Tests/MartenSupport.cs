@@ -1,7 +1,6 @@
-﻿using BoDi;
-using Marten;
-using TechTalk.SpecFlow;
-using TechTalk.SpecFlow.Infrastructure;
+﻿using Marten;
+using Reqnroll;
+using Reqnroll.BoDi;
 using Weasel.Core;
 
 namespace BucketsOfMoney.Domain.Tests;
@@ -11,9 +10,9 @@ public class MartenSupport
 {
     private IDocumentStore _documentStore;
     private readonly IObjectContainer _objectContainer;
-    private readonly ISpecFlowOutputHelper _outputHelper;
+    private readonly IReqnrollOutputHelper _outputHelper;
 
-    public MartenSupport(IObjectContainer objectContainer, ISpecFlowOutputHelper outputHelper)
+    public MartenSupport(IObjectContainer objectContainer, IReqnrollOutputHelper outputHelper)
     {
         _objectContainer = objectContainer;
         _outputHelper = outputHelper;
